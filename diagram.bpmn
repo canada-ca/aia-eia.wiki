@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_12yx7uh" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="3.2.1">
+  <bpmn:collaboration id="Collaboration_06z4n7p">
+    <bpmn:participant id="Participant_1d3b4ws" name="AIA Team" processRef="Process_1w7x6h3" />
+    <bpmn:participant id="Participant_1c55zw5" name="Consultation group" processRef="Process_1nfd73h" />
+    <bpmn:messageFlow id="MessageFlow_1x0drfn" sourceRef="Task_1gg7pqi" targetRef="Task_0m9md46" />
+    <bpmn:messageFlow id="MessageFlow_01euql2" sourceRef="Task_0m9md46" targetRef="Task_09cmhww" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_1w7x6h3" isExecutable="false">
+    <bpmn:task id="Task_0t7olzx" name="Define AIA questions, answers and scoring methodology">
+      <bpmn:incoming>SequenceFlow_0248y60</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0sy0wv4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:startEvent id="StartEvent_168v3t3">
+      <bpmn:outgoing>SequenceFlow_0248y60</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_0agn5ek" name="Update AIA web form">
+      <bpmn:incoming>SequenceFlow_0sy0wv4</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0pee5jh</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_1gg7pqi" name="Demo the web form">
+      <bpmn:incoming>SequenceFlow_0pee5jh</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:task id="Task_09cmhww" name="Update AIA Web form">
+      <bpmn:outgoing>SequenceFlow_07t51bz</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_1bivobd" name="Publish Latest version">
+      <bpmn:incoming>SequenceFlow_07t51bz</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1hku6pk</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="EndEvent_05rt80q">
+      <bpmn:incoming>SequenceFlow_1hku6pk</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_0248y60" sourceRef="StartEvent_168v3t3" targetRef="Task_0t7olzx" />
+    <bpmn:sequenceFlow id="SequenceFlow_0sy0wv4" sourceRef="Task_0t7olzx" targetRef="Task_0agn5ek" />
+    <bpmn:sequenceFlow id="SequenceFlow_0pee5jh" sourceRef="Task_0agn5ek" targetRef="Task_1gg7pqi" />
+    <bpmn:sequenceFlow id="SequenceFlow_07t51bz" sourceRef="Task_09cmhww" targetRef="Task_1bivobd" />
+    <bpmn:sequenceFlow id="SequenceFlow_1hku6pk" sourceRef="Task_1bivobd" targetRef="EndEvent_05rt80q" />
+  </bpmn:process>
+  <bpmn:process id="Process_1nfd73h">
+    <bpmn:task id="Task_0m9md46" name="Provide feedback on questions, answers and methodology" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_06z4n7p">
+      <bpmndi:BPMNShape id="Participant_1d3b4ws_di" bpmnElement="Participant_1d3b4ws" isHorizontal="true">
+        <dc:Bounds x="156" y="42" width="810" height="262" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_168v3t3">
+        <dc:Bounds x="206" y="77" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_0t7olzx_di" bpmnElement="Task_0t7olzx">
+        <dc:Bounds x="303" y="55" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0248y60_di" bpmnElement="SequenceFlow_0248y60">
+        <di:waypoint x="242" y="95" />
+        <di:waypoint x="303" y="95" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Task_0agn5ek_di" bpmnElement="Task_0agn5ek">
+        <dc:Bounds x="440" y="55" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0sy0wv4_di" bpmnElement="SequenceFlow_0sy0wv4">
+        <di:waypoint x="403" y="95" />
+        <di:waypoint x="440" y="95" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Task_1gg7pqi_di" bpmnElement="Task_1gg7pqi">
+        <dc:Bounds x="440" y="185" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0pee5jh_di" bpmnElement="SequenceFlow_0pee5jh">
+        <di:waypoint x="490" y="135" />
+        <di:waypoint x="490" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_1c55zw5_di" bpmnElement="Participant_1c55zw5" isHorizontal="true">
+        <dc:Bounds x="156" y="321" width="601" height="157" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_0m9md46_di" bpmnElement="Task_0m9md46">
+        <dc:Bounds x="440" y="353" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="MessageFlow_1x0drfn_di" bpmnElement="MessageFlow_1x0drfn">
+        <di:waypoint x="490" y="265" />
+        <di:waypoint x="490" y="353" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Task_09cmhww_di" bpmnElement="Task_09cmhww">
+        <dc:Bounds x="599" y="185" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="MessageFlow_01euql2_di" bpmnElement="MessageFlow_01euql2">
+        <di:waypoint x="540" y="393" />
+        <di:waypoint x="570" y="393" />
+        <di:waypoint x="570" y="225" />
+        <di:waypoint x="599" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Task_1bivobd_di" bpmnElement="Task_1bivobd">
+        <dc:Bounds x="749" y="185" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_07t51bz_di" bpmnElement="SequenceFlow_07t51bz">
+        <di:waypoint x="699" y="225" />
+        <di:waypoint x="749" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_05rt80q_di" bpmnElement="EndEvent_05rt80q">
+        <dc:Bounds x="899" y="207" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1hku6pk_di" bpmnElement="SequenceFlow_1hku6pk">
+        <di:waypoint x="849" y="225" />
+        <di:waypoint x="899" y="225" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
