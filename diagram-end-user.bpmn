@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1pxqfio" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="3.2.1">
+  <bpmn:collaboration id="Collaboration_0uyul0l">
+    <bpmn:participant id="Participant_1on52f8" name="GC Department representative" processRef="Process_1u894fy" />
+    <bpmn:participant id="Participant_107y3r2" name="Algorithmic Impact Assessment" processRef="Process_1dx5hi0" />
+    <bpmn:messageFlow id="MessageFlow_1jt5sym" sourceRef="Task_1n5f2jy" targetRef="Task_0p6q7mm" />
+    <bpmn:messageFlow id="MessageFlow_0l2bk3v" sourceRef="Task_02ve2gh" targetRef="Task_1sy2zpz" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_1u894fy" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_1m3paxs">
+      <bpmn:outgoing>SequenceFlow_0umkzmj</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_1n5f2jy" name="Fills the questions">
+      <bpmn:incoming>SequenceFlow_0umkzmj</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:task id="Task_1sy2zpz" name="Download electronic version">
+      <bpmn:outgoing>SequenceFlow_09rb1bs</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_0w7rjmz" name="Upload to Open Government Portal">
+      <bpmn:incoming>SequenceFlow_09rb1bs</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_15zeuud</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="EndEvent_0taheqb">
+      <bpmn:incoming>SequenceFlow_15zeuud</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_0umkzmj" sourceRef="StartEvent_1m3paxs" targetRef="Task_1n5f2jy" />
+    <bpmn:sequenceFlow id="SequenceFlow_09rb1bs" sourceRef="Task_1sy2zpz" targetRef="Task_0w7rjmz" />
+    <bpmn:sequenceFlow id="SequenceFlow_15zeuud" sourceRef="Task_0w7rjmz" targetRef="EndEvent_0taheqb" />
+  </bpmn:process>
+  <bpmn:process id="Process_1dx5hi0">
+    <bpmn:task id="Task_0p6q7mm" name="Calculates score">
+      <bpmn:outgoing>SequenceFlow_12ooma2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_02ve2gh" name="Displays detailed scoring">
+      <bpmn:incoming>SequenceFlow_12ooma2</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="SequenceFlow_12ooma2" sourceRef="Task_0p6q7mm" targetRef="Task_02ve2gh" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_0uyul0l">
+      <bpmndi:BPMNShape id="Participant_1on52f8_di" bpmnElement="Participant_1on52f8" isHorizontal="true">
+        <dc:Bounds x="156" y="60" width="655" height="253" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1m3paxs">
+        <dc:Bounds x="217" y="160" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_1n5f2jy_di" bpmnElement="Task_1n5f2jy">
+        <dc:Bounds x="303" y="138" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0umkzmj_di" bpmnElement="SequenceFlow_0umkzmj">
+        <di:waypoint x="253" y="178" />
+        <di:waypoint x="303" y="178" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Task_0p6q7mm_di" bpmnElement="Task_0p6q7mm">
+        <dc:Bounds x="303" y="407" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_107y3r2_di" bpmnElement="Participant_107y3r2" isHorizontal="true">
+        <dc:Bounds x="156" y="333" width="600" height="250" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="MessageFlow_1jt5sym_di" bpmnElement="MessageFlow_1jt5sym">
+        <di:waypoint x="353" y="218" />
+        <di:waypoint x="353" y="407" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Task_02ve2gh_di" bpmnElement="Task_02ve2gh">
+        <dc:Bounds x="453" y="407" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_12ooma2_di" bpmnElement="SequenceFlow_12ooma2">
+        <di:waypoint x="403" y="447" />
+        <di:waypoint x="453" y="447" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Task_1sy2zpz_di" bpmnElement="Task_1sy2zpz">
+        <dc:Bounds x="453" y="138" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="MessageFlow_0l2bk3v_di" bpmnElement="MessageFlow_0l2bk3v">
+        <di:waypoint x="503" y="407" />
+        <di:waypoint x="503" y="218" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Task_0w7rjmz_di" bpmnElement="Task_0w7rjmz">
+        <dc:Bounds x="603" y="138" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_09rb1bs_di" bpmnElement="SequenceFlow_09rb1bs">
+        <di:waypoint x="553" y="178" />
+        <di:waypoint x="603" y="178" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_0taheqb_di" bpmnElement="EndEvent_0taheqb">
+        <dc:Bounds x="753" y="160" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_15zeuud_di" bpmnElement="SequenceFlow_15zeuud">
+        <di:waypoint x="703" y="178" />
+        <di:waypoint x="753" y="178" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
